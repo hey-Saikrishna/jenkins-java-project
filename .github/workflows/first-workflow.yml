@@ -1,0 +1,23 @@
+name: First GitHub Actions Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Welcome Message
+        run: echo "Welcome to GitHub Actions"
+
+      - name: Check Linux Version
+        run: cat /etc/os-release
+
+      - name: Check Current Directory
+        run: pwd
+
+      - name: List Files
+        run: ls -la
