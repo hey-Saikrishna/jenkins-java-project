@@ -3,7 +3,7 @@ name: First GitHub Actions Workflow
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   first-job:
