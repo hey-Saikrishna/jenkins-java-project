@@ -1,4 +1,4 @@
-name: First GitHub Actions Workflow
+name: GitHub Actions Checkout Practice
 
 on:
   push:
@@ -6,18 +6,21 @@ on:
       - master
 
 jobs:
-  first-job:
+  checkout-job:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
       - name: Print Welcome Message
         run: echo "Welcome to GitHub Actions"
-
-      - name: Check Linux Version
-        run: cat /etc/os-release
 
       - name: Check Current Directory
         run: pwd
 
-      - name: List Files
+      - name: List Repository Files
         run: ls -la
+
+      - name: Display Project Files
+        run: find . -maxdepth 2 -type f
