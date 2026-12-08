@@ -1,47 +1,23 @@
-name: Java Maven Build Pipeline
+name: First GitHub Actions Workflow
 
 on:
   push:
     branches:
-      - master
+      - main
 
 jobs:
-  build:
+  first-job:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Print Welcome Message
+        run: echo "Welcome to GitHub Actions"
 
-      # Step 1: Download source code
-      - name: Checkout Source Code
-        uses: actions/checkout@v4
+      - name: Check Linux Version
+        run: cat /etc/os-release
 
-      # Step 2: Configure Java 17
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
+      - name: Check Current Directory
+        run: pwd
 
-      # Step 3: Check Java version
-      - name: Check Java Version
-        run: java -version
-
-      # Step 4: Check Maven version
-      - name: Check Maven Version
-        run: mvn -version
-
-      # Step 5: Build Java application
-      - name: Maven Clean Package
-        run: mvn clean package
-
-      # Step 6: Verify WAR file
-      - name: Check WAR File
-        run: ls -lh target/*.war
-
-      # Step 7: Upload WAR artifact
-      - name: Upload WAR Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: netflix-war-file
-          path: target/*.war
+      - name: List Files
+        run: ls -la
